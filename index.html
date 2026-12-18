@@ -764,6 +764,7 @@ window.fetch=function(url,opts){
     el('btn-admin').classList.remove('hidden');
     show('app');
     await refresh();
+    renderDashboard();
     go('dashboard');
   }
 
