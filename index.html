@@ -251,6 +251,24 @@ textarea.csv{min-height:130px;font-family:ui-monospace,SFMono-Regular,Menlo,mono
   background:var(--surface-2);color:var(--ink);cursor:pointer}
 .demo-bar button:hover{background:var(--surface)}
 @media (max-width:760px){.demo-bar{bottom:calc(86px + env(safe-area-inset-bottom));left:10px}}
+
+/* ---------- Ajustements Fluent (débordement mobile) ---------- */
+body{overflow-x:hidden}
+.topbar{flex-wrap:wrap}
+.topbar>div:first-child{min-width:0}
+#top-nom{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw}
+.topbar .who{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw}
+.page-head>div{min-width:0}
+@media (max-width:760px){
+  .topbar{gap:8px;padding:10px 14px}
+  .topbar>div:last-child{flex:0 0 auto;gap:6px}
+  .topbar .btn.sm{padding:5px 9px;font-size:12px}
+  #top-nom,.topbar .who{max-width:46vw}
+  .page-head{align-items:center}
+  .page-head h1{font-size:19px}
+  .demo-bar{left:8px;right:8px;bottom:calc(74px + env(safe-area-inset-bottom));justify-content:space-between}
+  .main{padding-bottom:124px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
