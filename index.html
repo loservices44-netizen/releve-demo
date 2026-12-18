@@ -241,6 +241,16 @@ textarea.csv{min-height:130px;font-family:ui-monospace,SFMono-Regular,Menlo,mono
   .modal{max-height:94vh}
   .topbar{padding:10px 16px}
 }
+
+.demo-label{font-size:12px;color:var(--muted);font-weight:500;margin-bottom:8px}
+.demo-bar{position:fixed;left:12px;bottom:14px;z-index:40;display:flex;align-items:center;gap:10px;padding:7px 8px 7px 12px;border-radius:8px;
+  background:var(--surface);backdrop-filter:blur(30px) saturate(160%);-webkit-backdrop-filter:blur(30px) saturate(160%);
+  border:1px solid var(--line);box-shadow:var(--shadow);font-size:12px;color:var(--muted)}
+.demo-bar b{color:var(--ink);font-weight:600}
+.demo-bar button{font:inherit;font-size:12px;font-weight:600;padding:4px 9px;border-radius:4px;border:1px solid var(--line-2);
+  background:var(--surface-2);color:var(--ink);cursor:pointer}
+.demo-bar button:hover{background:var(--surface)}
+@media (max-width:760px){.demo-bar{bottom:calc(86px + env(safe-area-inset-bottom));left:10px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -254,7 +264,7 @@ textarea.csv{min-height:130px;font-family:ui-monospace,SFMono-Regular,Menlo,mono
       <button class="btn subtle sm" id="tab-login">Se connecter</button>
       <button class="btn ghost sm" id="tab-register">Créer un compte</button>
     </div>
-    <div id="demo-acces" style="margin:0 0 14px"><div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8a8f98;margin-bottom:8px">Accès direct à la démo</div><button id="b-agence" type="button" data-email="agence@releve.fr" class="btn" style="width:100%;margin-bottom:8px">Entrer comme agence</button><button id="b-amina" type="button" data-email="amina@releve.fr" class="btn subtle" style="width:100%;margin-bottom:8px">Entrer comme remplaçante vérifiée</button><button id="b-karim" type="button" data-email="karim@releve.fr" class="btn ghost" style="width:100%">Entrer comme remplaçant non vérifié</button></div>
+    <div id="demo-acces" style="margin:0 0 14px"><div class="demo-label">Accès direct à la démo</div><button id="b-agence" type="button" data-email="agence@releve.fr" class="btn" style="width:100%;margin-bottom:8px">Entrer comme agence</button><button id="b-amina" type="button" data-email="amina@releve.fr" class="btn subtle" style="width:100%;margin-bottom:8px">Entrer comme remplaçante vérifiée</button><button id="b-karim" type="button" data-email="karim@releve.fr" class="btn ghost" style="width:100%">Entrer comme remplaçant non vérifié</button></div>
 <form id="form-auth">
       <div class="field"><label for="email">E-mail</label><input id="email" type="email" required placeholder="vous@exemple.fr"></div>
       <div class="field"><label for="pass">Mot de passe</label><input id="pass" type="password" required minlength="8" placeholder="8 caractères minimum"></div>
@@ -1047,6 +1057,6 @@ window.fetch=function(url,opts){
   });
 })();
 </script>
-<div id="demo-bandeau" style="position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#111;color:#fff;font:12px/1.5 -apple-system,system-ui,sans-serif;padding:8px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between"><span>Démonstration Relève · <b id="demo-version">v3</b></span><button id="demo-reset" type="button" style="background:#fff;color:#111;border:0;border-radius:8px;padding:6px 10px;font-weight:600">Réinitialiser</button></div>
+<div id="demo-bandeau" class="demo-bar"><span>Démo · <b id="demo-version">v3</b></span><button id="demo-reset" type="button">Réinitialiser</button></div>
 </body>
 </html>
